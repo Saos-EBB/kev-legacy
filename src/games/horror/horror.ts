@@ -1,4 +1,4 @@
-// Hinter dir — hidden first-person game (saos.html; only mounts when the URL
+// Hinter dir — hidden first-person game (pages/saos/index.html; only mounts when the URL
 // hash is #dev#horror — obscurity, not protection: the hash ships in this file).
 //
 // The story, top to bottom:

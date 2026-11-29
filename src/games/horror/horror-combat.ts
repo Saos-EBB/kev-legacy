@@ -12,7 +12,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import * as sfx from "./horror-audio";
-import { loadSkullGeometry } from "../ct/parts";
+import { loadSkullGeometry } from "../../ct/parts";
 import { FLAME, GUNS, GUN_IDS, ROCKET, SABER, gunView, saberView, type ArsenalId, type GunId, type ViewModel } from "./horror-arsenal";
 import { MONSTERS, MONSTER_IDS, type Clip, type Fake, type MonsterId } from "./horror-bestiary";
 import { applyLooseTextures } from "./horror-textures";
