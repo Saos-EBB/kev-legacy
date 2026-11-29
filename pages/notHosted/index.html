@@ -8,7 +8,7 @@
     <meta name="description" content="YourBrand und TschoBBo im Überblick: Umfang, Videos, Screens, Postgres und Loadtester. Beide laufen gerade nicht öffentlich." />
     <link rel="preload" href="/fonts/urban-sign.woff2" as="font" type="font/woff2" crossorigin />
     <title>notHosted — Kevin Schaberl</title>
-    <!-- From the notHosted artifact. Screens and videos in public/not-hosted/. German only. -->
+    <!-- From the notHosted artifact. Screens and videos shared with the project cards (public/projects/yourbrand, public/projects/jobbot). German only. -->
     <style>
 /* Layout: a single reading column on the linktree's cherry, projects as long sections, screens break out wider. */
 @font-face { font-family: "Urban Sign"; src: url("/fonts/urban-sign.woff2") format("woff2"); font-display: swap; }
@@ -430,11 +430,11 @@ function show(i) {
   document.getElementById("about").textContent = t.about;
   document.getElementById("meta").textContent = t.kind + " · " + t.pack;
   const vid = document.getElementById("vid");
-  vid.poster = "/not-hosted/yb/" + t.dir + "/poster.webp";
-  vid.src = "/not-hosted/yb/" + t.dir + "/clickthrough.mp4";
+  vid.poster = "/projects/yourbrand/" + t.dir + "/clickthrough-poster.webp";
+  vid.src = "/projects/yourbrand/" + t.dir + "/clickthrough.mp4";
   vid.setAttribute("aria-label", "Einmal durch " + t.name + " geklickt");
   document.getElementById("vid-cap").textContent = "Einmal durch " + t.name + " geklickt, rund eine Minute.";
-  document.getElementById("shots").replaceChildren(...t.shots.map(([f, cap]) => shot("/not-hosted/yb/" + t.dir + "/" + f + ".webp", cap)));
+  document.getElementById("shots").replaceChildren(...t.shots.map(([f, cap]) => shot("/projects/yourbrand/" + t.dir + "/" + f + ".webp", cap)));
 }
 TENANTS.forEach((t, i) => {
   const b = document.createElement("button");
@@ -443,7 +443,7 @@ TENANTS.forEach((t, i) => {
   tabs.append(b);
 });
 show(0);
-document.getElementById("tb-shots").append(...TB.map(([f, cap]) => shot("/not-hosted/tb/" + f + ".webp", cap)));
+document.getElementById("tb-shots").append(...TB.map(([f, cap]) => shot("/projects/jobbot/" + f + ".webp", cap)));
 
 const out = document.getElementById("f-out");
 const val = (id) => document.getElementById(id).value.trim();

@@ -1,4 +1,4 @@
-// Fatty — hidden slap page (saos.html; only mounts on #dev#fatty, behind the
+// Fatty — hidden slap page (pages/saos/index.html; only mounts on #dev#fatty, behind the
 // password screen like every #dev page).
 //
 // One figure, nothing else. The cursor is a hand; swiping it through him is a
