@@ -7,9 +7,8 @@ kev.dev itself is "All rights reserved" (see `LICENSE`). The parts below are
 
 | Package | License |
 |---|---|
-| `@mediapipe/tasks-vision` (incl. the wasm files it ships) | Apache-2.0, © Google LLC |
 | `gsap` | GSAP Standard "No Charge" License, © GreenSock / Webflow |
-| `lenis`, `react`, `react-dom`, `zustand`, `lucide-react`, `leo-profanity`, `three` | MIT |
+| `three` | MIT |
 | `@fontsource/caveat-brush` | OFL-1.1 (font) / MIT (package) |
 | `@fontsource-variable/jetbrains-mono` | OFL-1.1 (font) / MIT (package) |
 | `@fontsource/dela-gothic-one` | OFL-1.1 (font) / MIT (package) |
@@ -19,11 +18,6 @@ Full license texts ship with each package in `node_modules/<package>/`.
 
 ## Models
 
-- MediaPipe Selfie Multiclass segmentation model
-  (`selfie_multiclass_256x256.tflite`), © Google LLC, Apache License 2.0
-  (https://www.apache.org/licenses/LICENSE-2.0). Not stored here: the
-  FaceDots tool loads it unmodified from Google's model storage, only
-  after the visitor consents.
 - `src/projects/widgets/renderer-models/` (ducky, car, pochita30) and
   `public/models/craniumCut01.gzbin`: 3D models converted for the renderer widget. All of them
   are CC0 / public domain models from their respective authors.
@@ -85,19 +79,3 @@ Full license texts ship with each package in `node_modules/<package>/`.
 | `public/models/llama.bin` | Llama, Farm Animals Pack by Quaternius; subdivided, geometry only | CC0 |
 | `public/fonts/ui/*` | Space Grotesk, Source Serif 4, Courier Prime, JetBrains Mono | SIL Open Font License 1.1 |
 | `public/favicon.svg`, `public/apple-touch-icon.png` | "kev" glyph outlines from Don Graffiti (Juan Miguel Castillo / Don Marciano), converted to SVG paths | Freeware — designer: "If the License is 'Free' do what ever you want with it, even for commercial use" (fontspace.com/don-graffiti-font-f31465) |
-
-## Images and sounds
-
-| File | License |
-|---|---|
-| `public/images/raygun.png`, `laser_gun.png`, `social-mail.png`, `social-phone.png` | CC0 |
-| `public/images/social-github.svg` | GitHub logo, trademark of GitHub, Inc., used only as a link icon |
-| `public/sounds/railgun.mp3` | CC0 |
-| `assets/styled/great-wave-*.webp` | Katsushika Hokusai, "Under the Wave off Kanagawa" (ca. 1830–32), The Metropolitan Museum of Art, H. O. Havemeyer Collection, public domain (Met Open Access, CC0), https://www.metmuseum.org/art/collection/search/45434. Sky cut away by `tools/great-wave.py`. |
-
-## Services
-
-- **CheerpJ** (Java in the browser, `grundlagen` widget): loaded from the
-  official Leaning Technologies CDN under the CheerpJ Community License
-  (free for personal projects, with credit). Credit: CheerpJ by Leaning
-  Technologies, https://cheerpj.com.
