@@ -5,17 +5,32 @@ type Item = { name: string; url: string; note?: string; repo?: string };
 type Group = { title: string; items: Item[] };
 
 const GH = "https://github.com/Saos-EBB/";
+// kev.dev is split into one repo and one deploy per page; the old domain only redirects.
 const KEV = "https://kev-dev-gamma.vercel.app";
+const ME = "https://kev-me.vercel.app";
+const LESS = "https://kev-less.vercel.app";
+const CT = "https://kev-ct.vercel.app";
+const ACTIVE = "https://kev-active.vercel.app";
+const LAB = "https://kev-adhdlab-saos.vercel.app";
+const LEGACY = "https://kev-legacy-saos.vercel.app";
+const CONCEPT = "https://yourbrand-concept.vercel.app";
 const CASUAL = "https://kevdev-casual.vercel.app";
 
 const GROUPS: Group[] = [
   {
     title: "Online",
     items: [
-      { name: "kev.dev", url: KEV, note: "Start, leitet auf adhdActivated", repo: "kev.dev" },
+      { name: "kev.dev", url: KEV, note: "archiviert: aufgeteilt in die kev-*-Repos, leitet nur noch weiter", repo: "kev.dev" },
+      { name: "kev-me", url: `${ME}/me`, note: "/me, /mockup, /links, Impressum, Datenschutz", repo: "kev-me" },
+      { name: "kev-less", url: `${LESS}/lessAdhd`, note: "/lessAdhd (Scroll-Portfolio), /lessLab", repo: "kev-less" },
+      { name: "kev-ct", url: `${CT}/ct-look`, note: "/ct-look (Kopf-CT)", repo: "kev-ct" },
+      { name: "kev-active", url: `${ACTIVE}/adhdActivated`, note: "/adhdActivated mit Unterseiten", repo: "kev-active" },
+      { name: "kev-adhdlab", url: `${LAB}/adhdLab`, note: "/adhdLab, /tryout", repo: "kev-adhdlab" },
+      { name: "kev-legacy", url: `${LEGACY}/legacy`, note: "/legacy, /saos, /notHosted", repo: "kev-legacy" },
+      { name: "YourBrand-Konzept", url: CONCEPT, note: "Plattformkonzept, früher kev.dev /yourbrand/", repo: "YourBrand/tree/main/concept-page" },
       { name: "Omas Puppenstube", url: "https://omas-puppenstube.vercel.app", note: "Puppen-Shop, Vorschau" },
       { name: "Maschenwerk", url: "https://maschenwerk.vercel.app", note: "Häkel-Shop, Vorschau", repo: "shop00" },
-      { name: "YourBrand", url: "https://your-brand-azure.vercel.app", note: "Community-Plattform", repo: "YourBrand" },
+      { name: "YourBrand", url: "https://your-brand-three.vercel.app", note: "Community-Plattform", repo: "YourBrand" },
       { name: "Frost Grind", url: "https://saosgonegametry02.vercel.app", note: "Browser-Game, in Arbeit", repo: "AoeGrinder" },
       { name: "kev.dev Casual", url: CASUAL, note: "Produktseiten", repo: "kevdev-casual" },
       { name: "kev.dev Engineering", url: "https://kevdev-engineering.vercel.app", note: "technische Präsentation", repo: "kevdev-engineering" },
@@ -34,26 +49,32 @@ const GROUPS: Group[] = [
   {
     title: "Unterseiten",
     items: [
-      { name: "kev.dev: YourBrand-Seite", url: `${KEV}/yourbrand/` },
-      { name: "kev.dev: More stuff", url: `${KEV}/links` },
-      { name: "kev.dev: Engineering YourBrand", url: `${KEV}/lessAdhd#eng/yourbrand` },
-      { name: "kev.dev: Engineering TschoBBo", url: `${KEV}/lessAdhd#eng/tschobbo` },
-      { name: "kev.dev: Engineering kev.dev", url: `${KEV}/lessAdhd#eng/kevdev` },
-      { name: "kev.dev: Kopf-CT", url: `${KEV}/ct-look` },
-      { name: "kev.dev: adhdActivated", url: `${KEV}/adhdActivated`, note: "Startseite" },
-      { name: "adhdActivated: Über mich", url: `${KEV}/adhdActivated/about` },
-      { name: "adhdActivated: Projekte", url: `${KEV}/adhdActivated/projects` },
-      { name: "adhdActivated: YourBrand", url: `${KEV}/adhdActivated/projects/yourbrand` },
-      { name: "adhdActivated: TschoBBo", url: `${KEV}/adhdActivated/projects/tschobbo` },
-      { name: "adhdActivated: kev.dev", url: `${KEV}/adhdActivated/projects/kevdev` },
-      { name: "adhdActivated: Kontakt", url: `${KEV}/adhdActivated/contact` },
-      { name: "adhdActivated: Schluss", url: `${KEV}/adhdActivated/end` },
-      { name: "adhdActivated: Privacy", url: `${KEV}/adhdActivated/privacy` },
-      { name: "adhdActivated: Imprint", url: `${KEV}/adhdActivated/imprint` },
-      { name: "kev.dev: lessAdhd", url: `${KEV}/lessAdhd`, note: "Scroll-Portfolio" },
-      { name: "kev.dev: Impressum", url: `${KEV}/impressum` },
-      { name: "kev.dev: Datenschutz", url: `${KEV}/datenschutz` },
-      { name: "Casual-Demo: Halde", url: `${CASUAL}/demos/#halde` },
+      { name: "kev-me: /me", url: `${ME}/me` },
+      { name: "kev-me: Mockup", url: `${ME}/mockup`, note: "/me mit lebendem Hintergrund" },
+      { name: "kev-me: More stuff", url: `${ME}/links` },
+      { name: "kev-me: Impressum", url: `${ME}/impressum` },
+      { name: "kev-me: Datenschutz", url: `${ME}/datenschutz` },
+      { name: "kev-less: lessAdhd", url: `${LESS}/lessAdhd`, note: "Scroll-Portfolio" },
+      { name: "kev-less: Projekte", url: `${LESS}/lessAdhd#projects` },
+      { name: "kev-less: Engineering YourBrand", url: `${LESS}/lessAdhd#eng/yourbrand` },
+      { name: "kev-less: Engineering TschoBBo", url: `${LESS}/lessAdhd#eng/tschobbo` },
+      { name: "kev-less: Engineering kev.dev", url: `${LESS}/lessAdhd#eng/kevdev` },
+      { name: "kev-less: lessLab", url: `${LESS}/lessLab` },
+      { name: "kev-ct: Kopf-CT", url: `${CT}/ct-look` },
+      { name: "kev-active: adhdActivated", url: `${ACTIVE}/adhdActivated`, note: "bisherige Startseite" },
+      { name: "adhdActivated: Über mich", url: `${ACTIVE}/adhdActivated/about` },
+      { name: "adhdActivated: Projekte", url: `${ACTIVE}/adhdActivated/projects` },
+      { name: "adhdActivated: YourBrand", url: `${ACTIVE}/adhdActivated/projects/yourbrand` },
+      { name: "adhdActivated: TschoBBo", url: `${ACTIVE}/adhdActivated/projects/tschobbo` },
+      { name: "adhdActivated: kev.dev", url: `${ACTIVE}/adhdActivated/projects/kevdev` },
+      { name: "adhdActivated: Kontakt", url: `${ACTIVE}/adhdActivated/contact` },
+      { name: "adhdActivated: Schluss", url: `${ACTIVE}/adhdActivated/end` },
+      { name: "adhdActivated: Privacy", url: `${ACTIVE}/adhdActivated/privacy` },
+      { name: "adhdActivated: Imprint", url: `${ACTIVE}/adhdActivated/imprint` },
+      { name: "kev-adhdlab: adhdLab", url: `${LAB}/adhdLab` },
+      { name: "kev-adhdlab: tryout", url: `${LAB}/tryout` },
+      { name: "kev-legacy: Ältere Versionen", url: `${LEGACY}/legacy` },
+      { name: "kev-legacy: notHosted", url: `${LEGACY}/notHosted`, note: "YourBrand und TschoBBo im Überblick" },      { name: "Casual-Demo: Halde", url: `${CASUAL}/demos/#halde` },
       { name: "Casual-Demo: Kern", url: `${CASUAL}/demos/#kern` },
       { name: "Casual-Demo: Zirbn", url: `${CASUAL}/demos/#zirbn` },
     ],
