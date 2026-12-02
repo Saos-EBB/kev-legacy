@@ -31,12 +31,15 @@ export function devGate(): Promise<void> {
         .gate input, .gate button { font: inherit; padding: 12px 14px; border-radius: 8px; border: 1px solid #3a3a40; background: #16161a; color: inherit; }
         .gate button { background: #e8e2d6; color: #0b0b0d; border: 0; cursor: pointer; }
         .gate p { margin: 0; min-height: 1.4em; color: #ff6b5e; font-size: 14px; }
+        .gate nav { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 13px; }
+        .gate nav a { color: #a8a297; }
       </style>
       <div>
         <input type="password" name="pw" placeholder="Passwort" autocomplete="off" autofocus aria-label="Passwort" />
         <button type="submit">Rein</button>
         <p role="alert"></p>
-      </div>`;
+      </div>
+      <nav><a href="https://kev-me.vercel.app/impressum">Impressum</a> · <a href="https://kev-me.vercel.app/datenschutz">Datenschutz</a></nav>`;
     root.className = "gate";
     document.body.append(root);
     const input = root.querySelector("input")!, msg = root.querySelector("p")!;

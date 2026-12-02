@@ -71,7 +71,8 @@ const GROUPS: Group[] = [
       { name: "kev-adhdlab: adhdLab", url: `${LAB}/adhdLab` },
       { name: "kev-adhdlab: tryout", url: `${LAB}/tryout` },
       { name: "kev-legacy: Ältere Versionen", url: `${LEGACY}/legacy` },
-      { name: "kev-legacy: notHosted", url: `${LEGACY}/notHosted`, note: "YourBrand und TschoBBo im Überblick" },      { name: "Casual-Demo: Halde", url: `${CASUAL}/demos/#halde` },
+      { name: "kev-legacy: notHosted", url: `${LEGACY}/notHosted`, note: "YourBrand und TschoBBo im Überblick" },
+      { name: "Casual-Demo: Halde", url: `${CASUAL}/demos/#halde` },
       { name: "Casual-Demo: Kern", url: `${CASUAL}/demos/#kern` },
       { name: "Casual-Demo: Zirbn", url: `${CASUAL}/demos/#zirbn` },
     ],
@@ -114,6 +115,8 @@ const STYLE = `
   .links a:focus-visible { outline: 2px solid #e8e2d6; outline-offset: -2px; }
   .links .main { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 7px; }
   .links .main small { display: block; font-size: 13px; color: #a8a297; }
+  .links footer { margin-top: 40px; font-size: 13px; color: #a8a297; }
+  .links footer a { text-decoration: underline; }
   .links .repo { display: grid; place-items: center; padding: 0 14px; font-size: 13px; color: #a8a297; border-left: 1px solid #3a3a40; border-radius: 0 7px 7px 0; }
 `;
 
@@ -131,5 +134,6 @@ export function showLinks() {
   document.body.innerHTML = `<style>${STYLE}</style><main class="links">
     <h1>saos#dev#</h1>
     ${GROUPS.map((g) => `<h2>${g.title}</h2><ul>${g.items.map(row).join("")}</ul>`).join("")}
+    <footer><a href="https://kev-me.vercel.app/impressum">Impressum</a> · <a href="https://kev-me.vercel.app/datenschutz">Datenschutz</a></footer>
   </main>`;
 }
