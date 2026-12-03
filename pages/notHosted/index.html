@@ -140,7 +140,7 @@ footer.foot { max-width: 1040px; margin: 0 auto; padding: 24px 20px 40px; displa
 
     <dl class="facts">
       <div><dt>Team</dt><dd>Solo gebaut</dd></div>
-      <div><dt>Aufwand</dt><dd>ca. 450 h Prototyp (April bis Juni 2026), seitdem 200 bis 300 h</dd></div>
+      <div><dt>Aufwand</dt><dd>rund 700–800 h, davon ca. 450 h Prototyp (April bis Juni 2026)</dd></div>
       <div><dt>Stack</dt><dd>TypeScript, NestJS, PostgreSQL, PostGIS, Redis, Socket.io, BullMQ, Stripe, Docker</dd></div>
       <div><dt>Version</dt><dd>TypeScript, die Version auf dieser Seite</dd></div>
       <div><dt>Umsetzung</dt><dd>Architektur, Datenmodell, Businesslogik und APIs von mir, den Rest mit Claude Code als Implementierungs-Agent</dd></div>
@@ -304,7 +304,7 @@ commit_delay=200      random_page_cost=1.1</code></pre><p><strong>Gebracht:</str
 
     <div class="stack">
       <h3>Loadtester</h3>
-      <p>Wie viel YourBrand aushält, habe ich gemessen. Ab etwa 75 req/s war beim ersten Bash-Skript mein Rechner am Limit, nicht die App. Deshalb gibt es einen eigenen Lastgenerator in C++17: feste Rate, epoll, keep-alive, keine Libraries, rund 1.300 Zeilen. Dazu kommen ein Live-Dashboard mit Durchsatz, p50/p95 und Statuscodes pro Sekunde sowie ein gewichteter Nutzer-Mix über 101 Endpunkte unter Last.</p>
+      <p>Wie viel YourBrand aushält, habe ich gemessen. Ab etwa 75 req/s war beim ersten Bash-Skript mein Rechner am Limit, nicht die App. Deshalb gibt es einen eigenen Lastgenerator in C++17: feste Rate, epoll, keep-alive, keine Libraries, rund 1.300 Zeilen. Dazu kommen ein Live-Dashboard mit Durchsatz, p50/p95 und Statuscodes pro Sekunde sowie ein gewichteter Nutzer-Mix über 100 Endpunkte unter Last.</p>
       <p><strong>Ergebnis:</strong> 1.200 req/s in allen Budgets, grob 6.000 bis 8.000 gleichzeitige Nutzer, gemessen auf einem Laptop mit 8 Kernen und 32 GB. Bei 1.300 req/s wird es langsamer, ein Lastabwurf verhindert aber den Kollaps.</p>
       <p>Für mich war das ein Adrenalinkick. Von 300 auf 400 req/s zu kommen war schon cool, aber auf die 1.200 req/s bin ich stolz, mit den Grenzen meiner Hardware.</p>
       <div class="chart" role="img" aria-label="p95 der schnellen Routen: 20 ms bei 600 req/s, 19 ms bei 1000, 49 ms bei 1100, 99 ms bei 1200 und 225 ms bei 1300. Das Budget liegt bei 100 ms.">
