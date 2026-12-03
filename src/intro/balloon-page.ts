@@ -11,7 +11,7 @@ const STYLE = `
 `;
 
 export function showBalloonLoader() {
-  document.title = "saos#dev#ballon";
+  document.title = "saos#dev#ballon | KevinSchaberl | SAØSGØNE";
   document.body.innerHTML = `<style>${STYLE}</style>`;
 
   const play = () => {

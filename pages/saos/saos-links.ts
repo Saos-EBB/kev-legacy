@@ -130,7 +130,7 @@ function row({ name, url, note, repo }: Item) {
 }
 
 export function showLinks() {
-  document.title = "saos#dev#";
+  document.title = "saos#dev# | KevinSchaberl | SAØSGØNE";
   document.body.innerHTML = `<style>${STYLE}</style><main class="links">
     <h1>saos#dev#</h1>
     ${GROUPS.map((g) => `<h2>${g.title}</h2><ul>${g.items.map(row).join("")}</ul>`).join("")}

@@ -169,7 +169,7 @@ vec3 jOff = vec3(0.0);
 type Fatty = ReturnType<ReturnType<typeof makeFattyFactory>>;
 
 export async function mount() {
-  document.title = "Fatty";
+  document.title = "Fatty | KevinSchaberl | SAØSGØNE";
   document.body.innerHTML = MARKUP;
   const $ = (id: string) => document.getElementById(id)!;
   const canvas = $("gl") as HTMLCanvasElement;
