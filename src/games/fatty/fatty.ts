@@ -475,6 +475,14 @@ type Shared = {
 // Everything that's the same for every Fatty is worked out once here: size,
 // fat mask, the bulk, the clumps — the clones share the geometry. Returns the
 // function that puts a new one in the scene.
+// findByName() returns null for a missing clip; every pose is needed to play
+// the game, so fail with a clear message instead of a crash inside clipAction().
+function requireClip(clips: THREE.AnimationClip[], name: string): THREE.AnimationClip {
+  const found = THREE.AnimationClip.findByName(clips, name);
+  if (!found) throw new Error(`fatty: animation clip "${name}" missing in the model`);
+  return found;
+}
+
 function makeFattyFactory({ gltf, map, bump, scene, clock, hud }: Shared) {
   const proto = gltf.scene;
   proto.rotation.y = Math.PI; // exported facing away
@@ -485,7 +493,7 @@ function makeFattyFactory({ gltf, map, bump, scene, clock, hud }: Shared) {
 
   // pose first, then size: 1.8 m tall, feet on the floor, centered
   const protoMixer = new THREE.AnimationMixer(proto);
-  protoMixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "stand")).play();
+  protoMixer.clipAction(requireClip(gltf.animations, "stand")).play();
   protoMixer.update(0);
   proto.updateMatrixWorld(true);
   let box = new THREE.Box3().setFromObject(proto, true);
@@ -541,7 +549,7 @@ function makeFattyFactory({ gltf, map, bump, scene, clock, hud }: Shared) {
     const bone = (name: string) => skel.bones.find((b) => b.name.replace(/[^A-Za-z]/g, "").toLowerCase() === name);
 
     const mixer = new THREE.AnimationMixer(fatty);
-    const clip = (name: string) => mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, name));
+    const clip = (name: string) => mixer.clipAction(requireClip(gltf.animations, name));
     const stand = clip("stand"), cover = clip("cover"), lie = clip("pushup");
     stand.play();
     mixer.update(0);
